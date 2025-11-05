@@ -9,7 +9,7 @@ const projects = [
     title: "AI-based-emotion detection system",
     description:
       "AI-Emotion-Detection is a real-time application that uses deep learning and computer vision to analyze facial expressions and accurately detect human emotions. It combines Python backend, machine learning models like TensorFlow or PyTorch, OpenCV for image processing, and a JavaScript frontend to deliver interactive emotion recognition.",
-    image: "/project1.png",
+    image: "/projects/p1.png",
     technologies: ["Python", "TensorFlow", "Javascript", "FastAPI", "OpenCV"],
     liveUrl: "https://ai-emotion-detection-byf3.onrender.com",
     githubUrl: "https://github.com/Abhi9835004352/AI-emotion-detection",
@@ -20,7 +20,7 @@ const projects = [
     title: "College Fest Website",
     description:
       "Halcyon is the official web platform for our college's annual fest. This repository contains the frontend of the Halcyon platform, built using React and Vite, offering a smooth and responsive user experience for attendees, organizers, and participants.",
-    image: "/project2.png",
+    image: "/projects/p2.png",
     technologies: ["React", "NodeJS", "MongDB", "JWTAuth", "NodeMailer"],
     liveUrl: "https://halcyonsit.in",
     githubUrl: "https://github.com/danielsun/task-manager",
@@ -31,10 +31,10 @@ const projects = [
     title: "Weather Dashboard",
     description:
       "Interactive weather dashboard with location-based forecasts, charts, and responsive design for mobile and desktop.",
-    image: "/preview/project4.png",
+    image: "/projects/p3.png",
     technologies: ["React", "Chart.js", "OpenWeather API", "CSS Grid"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/abhi9835004352",
+    liveUrl: "https://kaushalsahu07.github.io/weather/",
+    githubUrl: "https://github.com/Abhi9835004352/weather_api-redis-",
     featured: true,
   },
   {
@@ -42,10 +42,10 @@ const projects = [
     title: "Portfolio Website",
     description:
       "Personal portfolio website showcasing projects and skills with smooth animations and responsive design.",
-    image: "/modern-portfolio-website.png",
+    image: "/projects/p4.png",
     technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Vercel"],
-    liveUrl: "#",
-    githubUrl: "https://github.com/abhi9835004352",
+    liveUrl: "https://personal-portfolio-oexn.vercel.app/",
+    githubUrl: "https://github.com/abhi9835004352/personal_portfolio",
     featured: true,
   },
 ]
@@ -80,7 +80,7 @@ export default function ProjectsSection() {
               >
                 <div className="relative overflow-hidden">
                   <Image
-                    src={project.image || "/placeholder.svg"}
+                    src={project.image}
                     alt={project.title}
                     width={600}
                     height={400}

@@ -1,8 +1,8 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
+import {toast} from 'sonner';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
@@ -11,13 +11,39 @@ export default function ContactSection() {
     subject: "",
     message: "",
   })
+  const [isLoading, setIsLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
+    setIsLoading(true)
+    //Handle form submission here
+    try{
+      const response = await fetch("/api/contact",{
+        method: "POST",
+        headers: {
+          "Content-Type":"application/json",
+        },
+        body: JSON.stringify(formData)
+      });
+      const result = await response.json();
+      if(result.success){
+        toast.success("MEssage sent successfully!")
+        setFormData({
+          name:"",
+          email:"",
+          subject:"",
+          message:""
+        })
+      }else{
+        toast.error(result.error || "Failed to send message");
+      }
+    }catch(error){
+      console.error("Error:",error);
+      toast.error("Something went wrong!!!");
+    }finally{
+      setIsLoading(false);
+    }
   }
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
